@@ -1,0 +1,42 @@
+---
+- name: Forward Server Update
+  hosts: forward_hosts
+  gather_facts: true
+  
+  tasks:
+  - name: Detect OS
+    debug:
+      msg:
+        - "Forward Server Detected! Gathering Details..."
+        - "Operating System: {{ ansible_facts.distribution }}"
+        - "Package Manager: {{ ansible_facts.pkg_mgr }}"
+        - "OS Family: {{ ansible_facts.os_family }}"
+
+  - name: Break
+    pause:
+      seconds: 5
+
+  - name: Update & Upgrade System
+    apt:
+      update_cache: yes
+      upgrade: full
+
+  - name: Break
+    pause:
+      seconds: 5
+
+  - name: Package Autoremove
+    apt:
+      autoremove: yes
+
+  - name: Break
+    pause:
+      seconds: 5
+
+  - name: Package Autoclean
+    apt:
+      autoclean: yes
+
+  - name: Break
+    pause:
+      seconds: 5

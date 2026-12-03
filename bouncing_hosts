@@ -1,0 +1,8 @@
+[bouncing_servers]
+
+[BOUCING SERVER I IP HERE]
+
+[bouncing_servers:vars]
+ansible_user='USERNAME HERE'
+ansible_become=true
+ansible_ssh_private_key_file=/home/$USER/.ssh/id_ed25519
