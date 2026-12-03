@@ -42,9 +42,9 @@ Ansxiety is a proxy configuration program that uses Ansible scripts to configure
 
 * Clone repo via git
 
-    ```git clone URL```
+    ```git clone https://github.com/S1aX0r/Ansxiety.git```
 
-* Change Directory
+* Change to Ansxiety Directory
 
     ```cd Ansxiety```
 
@@ -70,9 +70,9 @@ Ansxiety is a proxy configuration program that uses Ansible scripts to configure
 
 * Run **bouncing.yml** via ansible-playbook with hosts on your local system
 
-    ```ansible-playbook -i hosts bouncing_servers.yml```
+    ```ansible-playbook -i bouncing_hosts bouncing_servers.yml```
 
-* **bouncing.yml** will do the following to your bouncing servers:
+* **bouncing_servers.yml** will do the following to your bouncing servers:
 
     - OS Detection
     - Update & full-upgrade system
@@ -88,7 +88,7 @@ Ansxiety is a proxy configuration program that uses Ansible scripts to configure
 
 * Run **update_bouncing_serves.yml** to update servers
 
-    ```ansible-playbook -i hosts update_bouncing_servers.yml```
+    ```ansible-playbook -i bouncing_hosts update_bouncing_servers.yml```
 
 ### Optional Configurations
 It is optional to add only one bouncing server host to the hosts file:
@@ -100,13 +100,13 @@ It is optional to add only one bouncing server host to the hosts file:
 ```
 Then run the Ansible command again. 
 
-```ansible-playbook -i hosts bouncing_servers.yml```
+```ansible-playbook -i bouncing_hosts bouncing_servers.yml```
 
-This will only configure one bouncing server, but the local **bouncing_server.yml** and the **hosts** file can be transferred to seperate bouncing servers and configured for the correct host.
+This will only configure one bouncing server, but the local **bouncing_server.yml** and the **bouncing_hosts** file can be transferred to separate bouncing servers and configured for the correct host.
 
 You can transfer the files via [SFTP](https://www.geeksforgeeks.org/computer-networks/sftp-file-transfer-protocol/), [SCP](https://www.geeksforgeeks.org/linux-unix/scp-command-in-linux-with-examples/), or other file transfer methods.
 
-On **Bouncing Server I** configure "**hosts**" for the second bouncing server:
+On **Bouncing Server I** configure "**bouncing_hosts**" for the second bouncing server:
 
 **Bouncing Server I -> Bouncing Server II**
 ```
@@ -115,19 +115,19 @@ On **Bouncing Server I** configure "**hosts**" for the second bouncing server:
 ```
 Execute the Ansible command again:
 
-```ansible-playbook -i hosts bouncing_servers.yml```
+```ansible-playbook -i bouncing_hosts bouncing_servers.yml```
 
 Now Bouncing Server I will do the updates and installs as needed on Bouncing Server II. 
 
 ### Password Login
 
-Majority of VPS providers use SSH key based authentication. It's recommonded that all private keys be password protected.
+Majority of VPS providers use SSH key based authentication. It's recommended that all private keys be password protected.
 
 Or you may be asked to provide a password to login to your SSH server.
 
 To use the Ansible playbook with password protected ssh keys or password authentication add the flag **-k**.
 
-```ansible-playbook -i hosts bouncing_servers.yml -k```
+```ansible-playbook -i bouncing_hosts bouncing_servers.yml -k```
 
 Then enter your password and the playbook should run. 
 
